@@ -2,6 +2,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.androidx.room3)
+    alias(libs.plugins.ksp)
 }
 
 val jvmTargetValue = libs.versions.gradle.jvmTarget.get()
@@ -24,20 +26,26 @@ android {
     }
 }
 
+dependencies {
+    //Coroutine
+    implementation(libs.coroutines.core)
+
+    // Room
+    api(libs.androidx.room3.runtime)
+    implementation(libs.androidx.sqlite.bundled)
+
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.coroutines.test)
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.fromTarget(jvmTargetValue)
     }
 }
 
-dependencies {
-    //Coroutine
-    implementation(libs.coroutines.core)
-
-    //todo
-
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.coroutines.test)
+room3 {
+    schemaDirectory("$projectDir/schemas")
 }
