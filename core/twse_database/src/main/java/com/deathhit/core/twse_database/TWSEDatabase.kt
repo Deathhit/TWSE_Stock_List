@@ -1,5 +1,6 @@
 package com.deathhit.core.twse_database
 
+import androidx.room3.ColumnTypeConverters
 import androidx.room3.Database
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
@@ -14,6 +15,7 @@ import com.deathhit.core.twse_database.entity.StockDayEntity
 import com.deathhit.core.twse_database.view.StockDayView
 import kotlinx.coroutines.Dispatchers
 
+@ColumnTypeConverters(TWSETypeConverter::class)
 @Database(
     entities = [
         BWIBBUEntity::class,

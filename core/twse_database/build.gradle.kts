@@ -27,9 +27,6 @@ android {
 }
 
 dependencies {
-    //Coroutine
-    implementation(libs.coroutines.core)
-
     // Room
     api(libs.androidx.room3.runtime)
     implementation(libs.androidx.sqlite.bundled)
