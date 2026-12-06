@@ -12,10 +12,11 @@ espressoCore = "3.7.0"
 lifecycleRuntimeKtx = "2.11.1"
 activityCompose = "1.13.0"
 kotlin = "2.4.21"
-composeBom = "2026.11.01"
+composeBom = "2026.12.00"
 
 appcompat = "1.8.0"
 coroutines = "1.11.0"
+jetbrainsKotlinJvm = "2.4.21"
 ksp = "2.3.11"
 material = "1.14.0"
 material3 = "1.13.0"
@@ -61,7 +62,7 @@ retrofit-converter-gson = { group = "com.squareup.retrofit2", name = "converter-
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 androidx-room3 = { id = "androidx.room3", version.ref = "room3" }
+jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrainsKotlinJvm" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-

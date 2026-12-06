@@ -36,9 +36,6 @@ kotlin {
 }
 
 dependencies {
-    //Coroutine
-    implementation(libs.coroutines.core)
-
     //Retrofit
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)

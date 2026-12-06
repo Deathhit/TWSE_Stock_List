@@ -36,9 +36,6 @@ kotlin {
 }
 
 dependencies {
-    //Coroutine
-    implementation(libs.coroutines.core)
-
     //Compose
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.material3)
