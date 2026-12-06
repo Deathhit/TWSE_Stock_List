@@ -1,0 +1,24 @@
+package com.deathhit.core.twse_ui
+
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+
+data class TWSETypography(
+    val bodyMedium: TextStyle,
+    val titleMedium: TextStyle
+) {
+    companion object {
+        val typography = TWSETypography(
+            bodyMedium = TextStyle(
+                fontWeight = FontWeight.Normal,
+                fontSize = 14.sp
+            ),
+            titleMedium = TextStyle(
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (.5).sp,
+                fontSize = 18.sp
+            )
+        )
+    }
+}
