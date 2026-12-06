@@ -9,6 +9,12 @@ import kotlinx.coroutines.flow.Flow
 interface StockDayViewDao {
     @Query(
         "SELECT * FROM StockDayView " +
+                "WHERE :code = ${Column.CODE}"
+    )
+    fun getEntityFlow(code: String): Flow<StockDayView?>
+
+    @Query(
+        "SELECT * FROM StockDayView " +
                 "ORDER BY " +
                 "CASE WHEN :stockOrder = ${StockOrder.Id.BY_CODE_ASC} THEN ${Column.CODE} END ASC, " +
                 "CASE WHEN :stockOrder = ${StockOrder.Id.BY_CODE_DESC} THEN ${Column.CODE} END DESC"
