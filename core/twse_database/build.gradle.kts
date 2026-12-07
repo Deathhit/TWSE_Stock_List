@@ -30,6 +30,7 @@ dependencies {
     // Room
     api(libs.androidx.room3.runtime)
     implementation(libs.androidx.sqlite.bundled)
+    ksp(libs.androidx.room3.compiler)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)

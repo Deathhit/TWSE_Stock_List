@@ -6,23 +6,23 @@ import com.deathhit.core.twse_database.Column
 
 @DatabaseView(
     "SELECT " +
-            "StockDayEntity.${Column.CHANGE} as ${Column.CHANGE} " +
-            "StockDayEntity.${Column.CLOSING_PRICE} as ${Column.CLOSING_PRICE} " +
-            "StockDayEntity.${Column.CODE} as ${Column.CODE} " +
-            "BWIBBUEntity.${Column.DIVIDEND_YIELD} as ${Column.DIVIDEND_YIELD} " +
-            "StockDayEntity.${Column.HIGHEST_PRICE} as ${Column.HIGHEST_PRICE} " +
-            "StockDayEntity.${Column.LOWEST_PRICE} as ${Column.LOWEST_PRICE} " +
-            "StockDayAvgEntity.${Column.MONTHLY_AVERAGE_PRICE} as ${Column.MONTHLY_AVERAGE_PRICE} " +
-            "StockDayEntity.${Column.NAME} as ${Column.NAME} " +
-            "StockDayEntity.${Column.OPENING_PRICE} as ${Column.OPENING_PRICE} " +
-            "BWIBBUEntity.${Column.PB_RATIO} as ${Column.PB_RATIO} " +
-            "BWIBBUEntity.${Column.PE_RATIO} as ${Column.PE_RATIO} " +
-            "StockDayEntity.${Column.TRADE_VALUE} as ${Column.TRADE_VALUE} " +
-            "StockDayEntity.${Column.TRADE_VOLUME} as ${Column.TRADE_VOLUME} " +
+            "StockDayEntity.${Column.CHANGE} as ${Column.CHANGE}, " +
+            "StockDayEntity.${Column.CLOSING_PRICE} as ${Column.CLOSING_PRICE}, " +
+            "StockDayEntity.${Column.CODE} as ${Column.CODE}, " +
+            "BWIBBUEntity.${Column.DIVIDEND_YIELD} as ${Column.DIVIDEND_YIELD}, " +
+            "StockDayEntity.${Column.HIGHEST_PRICE} as ${Column.HIGHEST_PRICE}, " +
+            "StockDayEntity.${Column.LOWEST_PRICE} as ${Column.LOWEST_PRICE}, " +
+            "StockDayAvgEntity.${Column.MONTHLY_AVERAGE_PRICE} as ${Column.MONTHLY_AVERAGE_PRICE}, " +
+            "StockDayEntity.${Column.NAME} as ${Column.NAME}, " +
+            "StockDayEntity.${Column.OPENING_PRICE} as ${Column.OPENING_PRICE}, " +
+            "BWIBBUEntity.${Column.PB_RATIO} as ${Column.PB_RATIO}, " +
+            "BWIBBUEntity.${Column.PE_RATIO} as ${Column.PE_RATIO}, " +
+            "StockDayEntity.${Column.TRADE_VALUE} as ${Column.TRADE_VALUE}, " +
+            "StockDayEntity.${Column.TRADE_VOLUME} as ${Column.TRADE_VOLUME}, " +
             "StockDayEntity.${Column.TRANSACTION_COUNT} as ${Column.TRANSACTION_COUNT} " +
             "FROM StockDayEntity " +
             "INNER JOIN BWIBBUEntity " +
-            "ON BWIBBUEntity${Column.CODE} = StockDayEntity.${Column.CODE} " +
+            "ON BWIBBUEntity.${Column.CODE} = StockDayEntity.${Column.CODE} " +
             "INNER JOIN StockDayAvgEntity " +
             "ON StockDayAvgEntity.${Column.CODE} = StockDayEntity.${Column.CODE}"
 )

@@ -1,0 +1,169 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "4cfbcc940101dd0ea91dab2827a07a69",
+    "entities": [
+      {
+        "tableName": "BWIBBUEntity",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`code` TEXT NOT NULL, `dividend_yield` REAL NOT NULL, `name` TEXT NOT NULL, `pb_ratio` REAL NOT NULL, `pe_ratio` REAL NOT NULL, PRIMARY KEY(`code`))",
+        "fields": [
+          {
+            "fieldPath": "code",
+            "columnName": "code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dividedYield",
+            "columnName": "dividend_yield",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pbRatio",
+            "columnName": "pb_ratio",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "peRatio",
+            "columnName": "pe_ratio",
+            "affinity": "REAL",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "code"
+          ]
+        }
+      },
+      {
+        "tableName": "StockDayAvgEntity",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`closing_price` REAL NOT NULL, `code` TEXT NOT NULL, `monthly_average_price` REAL NOT NULL, `name` TEXT NOT NULL, PRIMARY KEY(`code`))",
+        "fields": [
+          {
+            "fieldPath": "closingPrice",
+            "columnName": "closing_price",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "code",
+            "columnName": "code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "monthlyAvgPrice",
+            "columnName": "monthly_average_price",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "code"
+          ]
+        }
+      },
+      {
+        "tableName": "StockDayEntity",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`change` REAL NOT NULL, `closing_price` REAL NOT NULL, `code` TEXT NOT NULL, `highest_price` REAL NOT NULL, `lowest_price` REAL NOT NULL, `name` TEXT NOT NULL, `opening_price` REAL NOT NULL, `trade_value` INTEGER NOT NULL, `trade_volume` INTEGER NOT NULL, `transaction_count` INTEGER NOT NULL, PRIMARY KEY(`code`))",
+        "fields": [
+          {
+            "fieldPath": "change",
+            "columnName": "change",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "closingPrice",
+            "columnName": "closing_price",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "code",
+            "columnName": "code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "highestPrice",
+            "columnName": "highest_price",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lowestPrice",
+            "columnName": "lowest_price",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "openingPrice",
+            "columnName": "opening_price",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tradeValue",
+            "columnName": "trade_value",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tradeVolume",
+            "columnName": "trade_volume",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "transactionCount",
+            "columnName": "transaction_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "code"
+          ]
+        }
+      }
+    ],
+    "views": [
+      {
+        "viewName": "StockDayView",
+        "createSql": "CREATE VIEW `${VIEW_NAME}` AS SELECT StockDayEntity.change as change, StockDayEntity.closing_price as closing_price, StockDayEntity.code as code, BWIBBUEntity.dividend_yield as dividend_yield, StockDayEntity.highest_price as highest_price, StockDayEntity.lowest_price as lowest_price, StockDayAvgEntity.monthly_average_price as monthly_average_price, StockDayEntity.name as name, StockDayEntity.opening_price as opening_price, BWIBBUEntity.pb_ratio as pb_ratio, BWIBBUEntity.pe_ratio as pe_ratio, StockDayEntity.trade_value as trade_value, StockDayEntity.trade_volume as trade_volume, StockDayEntity.transaction_count as transaction_count FROM StockDayEntity INNER JOIN BWIBBUEntity ON BWIBBUEntity.code = StockDayEntity.code INNER JOIN StockDayAvgEntity ON StockDayAvgEntity.code = StockDayEntity.code"
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4cfbcc940101dd0ea91dab2827a07a69')"
+    ]
+  }
+}
