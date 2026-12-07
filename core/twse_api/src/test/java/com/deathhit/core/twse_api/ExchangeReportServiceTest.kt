@@ -1,8 +1,8 @@
 package com.deathhit.core.twse_api
 
-import com.deathhit.core.twse_api.resource.RESPONSE_GET_BWIBBU_ALL
-import com.deathhit.core.twse_api.resource.RESPONSE_GET_STOCK_DAY_ALL
-import com.deathhit.core.twse_api.resource.RESPONSE_GET_STOCK_DAY_AVG_ALL
+import com.deathhit.core.twse_api.test.RESPONSE_GET_BWIBBU_ALL
+import com.deathhit.core.twse_api.test.RESPONSE_GET_STOCK_DAY_ALL
+import com.deathhit.core.twse_api.test.RESPONSE_GET_STOCK_DAY_AVG_ALL
 import com.deathhit.core.twse_api.service.ExchangeReportService
 import kotlinx.coroutines.test.runTest
 import mockwebserver3.MockResponse

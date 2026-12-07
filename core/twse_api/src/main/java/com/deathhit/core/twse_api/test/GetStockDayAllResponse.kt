@@ -1,4 +1,4 @@
-package com.deathhit.core.twse_api.resource
+package com.deathhit.core.twse_api.test
 
 const val RESPONSE_GET_STOCK_DAY_ALL = """[{
   "Date": "string",
