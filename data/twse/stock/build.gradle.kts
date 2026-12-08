@@ -8,7 +8,11 @@ val jvmTargetValue = libs.versions.gradle.jvmTarget.get()
 
 android {
     namespace = "com.deathhit.data.twse.stock"
-    compileSdk = libs.versions.gradle.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.gradle.android.compileSdk.get().toInt()) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         minSdk = libs.versions.gradle.android.minSdk.get().toInt()
@@ -21,11 +25,6 @@ android {
 
         sourceCompatibility = javaVersion
         targetCompatibility = javaVersion
-    }
-
-    testOptions {
-        // For Mockwebserver
-        unitTests.isReturnDefaultValues = true
     }
 }
 

@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "4cfbcc940101dd0ea91dab2827a07a69",
+    "identityHash": "0fb8e902f5d4d4791493ed503ad8c559",
     "entities": [
       {
         "tableName": "BWIBBUEntity",
@@ -158,12 +158,12 @@
     "views": [
       {
         "viewName": "StockDayView",
-        "createSql": "CREATE VIEW `${VIEW_NAME}` AS SELECT StockDayEntity.change as change, StockDayEntity.closing_price as closing_price, StockDayEntity.code as code, BWIBBUEntity.dividend_yield as dividend_yield, StockDayEntity.highest_price as highest_price, StockDayEntity.lowest_price as lowest_price, StockDayAvgEntity.monthly_average_price as monthly_average_price, StockDayEntity.name as name, StockDayEntity.opening_price as opening_price, BWIBBUEntity.pb_ratio as pb_ratio, BWIBBUEntity.pe_ratio as pe_ratio, StockDayEntity.trade_value as trade_value, StockDayEntity.trade_volume as trade_volume, StockDayEntity.transaction_count as transaction_count FROM StockDayEntity INNER JOIN BWIBBUEntity ON BWIBBUEntity.code = StockDayEntity.code INNER JOIN StockDayAvgEntity ON StockDayAvgEntity.code = StockDayEntity.code"
+        "createSql": "CREATE VIEW `${VIEW_NAME}` AS SELECT StockDayEntity.change as change, StockDayEntity.closing_price as closing_price, StockDayEntity.code as code, BWIBBUEntity.dividend_yield as dividend_yield, StockDayEntity.highest_price as highest_price, StockDayEntity.lowest_price as lowest_price, StockDayAvgEntity.monthly_average_price as monthly_average_price, StockDayEntity.name as name, StockDayEntity.opening_price as opening_price, BWIBBUEntity.pb_ratio as pb_ratio, BWIBBUEntity.pe_ratio as pe_ratio, StockDayEntity.trade_value as trade_value, StockDayEntity.trade_volume as trade_volume, StockDayEntity.transaction_count as transaction_count FROM StockDayEntity LEFT JOIN BWIBBUEntity ON BWIBBUEntity.code = StockDayEntity.code LEFT JOIN StockDayAvgEntity ON StockDayAvgEntity.code = StockDayEntity.code"
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4cfbcc940101dd0ea91dab2827a07a69')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0fb8e902f5d4d4791493ed503ad8c559')"
     ]
   }
 }
