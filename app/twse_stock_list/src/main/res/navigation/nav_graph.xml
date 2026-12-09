@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/fragment_stockList">
+
+    <!--Fragment todo fragment class names-->
+    <fragment
+        android:id="@+id/fragment_stockDetail"
+        android:label="Stock Detail" />
+
+    <fragment
+        android:id="@+id/fragment_stockList"
+        android:name="com.deathhit.feature.twse.stock_list.StockListFragment"
+        android:label="Stock List" />
+
+    <!--Action-->
+    <action
+        android:id="@+id/action_stockDetail"
+        app:destination="@id/fragment_stockDetail"
+        app:enterAnim="@anim/slide_in_left"
+        app:exitAnim="@anim/slide_out_right" />
+
+    <action
+        android:id="@+id/action_stockList"
+        app:destination="@id/fragment_stockList"
+        app:enterAnim="@anim/slide_in_left"
+        app:exitAnim="@anim/slide_out_right" />
+</navigation>

@@ -30,7 +30,9 @@ data class TWSEColors(
     val scrim: Color,
     val inverseSurface: Color,
     val inverseOnSurface: Color,
-    val inversePrimary: Color
+    val inversePrimary: Color,
+    val trendingDown: Color = Color(0xFF146C2E),
+    val trendingUp: Color = Color(0xFFB3261E)
 ) {
     companion object {
         val dark = TWSEColors(

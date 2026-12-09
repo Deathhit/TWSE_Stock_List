@@ -17,10 +17,13 @@ class StockRepositoryImpl(
         val stockDayAvgList = exchangeReportService.getStockDayAvgAll()
         val stockDayList = exchangeReportService.getStockDayAll()
 
-        stockDayViewDao.upsertStockDayViews(
-            bwibbuEntities = bwibbuList.map { it.toEntity() },
-            stockDayAvgEntities = stockDayAvgList.map { it.toEntity() },
-            stockDayEntities = stockDayList.map { it.toEntity() }
+        stockDayViewDao.refreshStockDayViews(
+            bwibbuEntities = bwibbuList.filterNot { it.code.toIntOrNull() == null }
+                .map { it.toEntity() },
+            stockDayAvgEntities = stockDayAvgList.filterNot { it.code.toIntOrNull() == null }
+                .map { it.toEntity() },
+            stockDayEntities = stockDayList.filterNot { it.code.toIntOrNull() == null }
+                .map { it.toEntity() }
         )
     }
 

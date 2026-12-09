@@ -8,29 +8,29 @@ import com.deathhit.core.twse_database.entity.StockDayAvgEntity
 import com.deathhit.core.twse_database.entity.StockDayEntity
 
 internal fun BWIBBU.toEntity(): BWIBBUEntity = BWIBBUEntity(
-    code = code,
-    dividedYield = dividendYield.toDouble(),
+    code = code.toIntOrNull() ?: -1,
+    dividedYield = dividendYield,
     name = name,
-    pbRatio = pbRatio.toDouble(),
-    peRatio = peRatio.toDouble()
+    pbRatio = pbRatio,
+    peRatio = peRatio
 )
 
 internal fun StockDayAll.toEntity(): StockDayEntity = StockDayEntity(
-    change = change.toDouble(),
-    closingPrice = closingPrice.toDouble(),
-    code = code,
-    highestPrice = highestPrice.toDouble(),
-    lowestPrice = lowestPrice.toDouble(),
+    change = change,
+    closingPrice = closingPrice,
+    code = code.toIntOrNull() ?: -1,
+    highestPrice = highestPrice,
+    lowestPrice = lowestPrice,
     name = name,
-    openingPrice = openingPrice.toDouble(),
-    tradeValue = tradeValue.toLong(),
-    tradeVolume = tradeVolume.toLong(),
-    transactionCount = transaction.toInt()
+    openingPrice = openingPrice,
+    tradeValue = tradeValue,
+    tradeVolume = tradeVolume,
+    transactionCount = transaction
 )
 
 internal fun StockDayAvgAll.toEntity(): StockDayAvgEntity = StockDayAvgEntity(
-    closingPrice = closingPrice.toDouble(),
-    code = code,
-    monthlyAvgPrice = monthlyAveragePrice.toDouble(),
+    closingPrice = closingPrice,
+    code = code.toIntOrNull() ?: -1,
+    monthlyAvgPrice = monthlyAveragePrice,
     name = name
 )

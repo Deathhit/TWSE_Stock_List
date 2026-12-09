@@ -6,14 +6,14 @@ import com.deathhit.core.twse_database.Column
 
 @Entity(primaryKeys = [Column.CODE])
 data class StockDayEntity(
-    @ColumnInfo(name = Column.CHANGE) val change: Double,
-    @ColumnInfo(name = Column.CLOSING_PRICE) val closingPrice: Double,
-    @ColumnInfo(name = Column.CODE) val code: String,
-    @ColumnInfo(name = Column.HIGHEST_PRICE) val highestPrice: Double,
-    @ColumnInfo(name = Column.LOWEST_PRICE) val lowestPrice: Double,
+    @ColumnInfo(name = Column.CHANGE) val change: String,
+    @ColumnInfo(name = Column.CLOSING_PRICE) val closingPrice: String,
+    @ColumnInfo(name = Column.CODE) val code: Int,
+    @ColumnInfo(name = Column.HIGHEST_PRICE) val highestPrice: String,
+    @ColumnInfo(name = Column.LOWEST_PRICE) val lowestPrice: String,
     @ColumnInfo(name = Column.NAME) val name: String,
-    @ColumnInfo(name = Column.OPENING_PRICE) val openingPrice: Double,
-    @ColumnInfo(name = Column.TRADE_VALUE) val tradeValue: Long,
-    @ColumnInfo(name = Column.TRADE_VOLUME) val tradeVolume: Long,
-    @ColumnInfo(name = Column.TRANSACTION_COUNT) val transactionCount: Int
+    @ColumnInfo(name = Column.OPENING_PRICE) val openingPrice: String,
+    @ColumnInfo(name = Column.TRADE_VALUE) val tradeValue: String,
+    @ColumnInfo(name = Column.TRADE_VOLUME) val tradeVolume: String,
+    @ColumnInfo(name = Column.TRANSACTION_COUNT) val transactionCount: String
 )

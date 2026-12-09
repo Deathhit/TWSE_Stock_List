@@ -6,8 +6,8 @@ import com.deathhit.core.twse_database.Column
 
 @Entity(primaryKeys = [Column.CODE])
 data class StockDayAvgEntity(
-    @ColumnInfo(name = Column.CLOSING_PRICE) val closingPrice: Double,
-    @ColumnInfo(name = Column.CODE) val code: String,
-    @ColumnInfo(name = Column.MONTHLY_AVERAGE_PRICE) val monthlyAvgPrice: Double,
+    @ColumnInfo(name = Column.CLOSING_PRICE) val closingPrice: String,
+    @ColumnInfo(name = Column.CODE) val code: Int,
+    @ColumnInfo(name = Column.MONTHLY_AVERAGE_PRICE) val monthlyAvgPrice: String,
     @ColumnInfo(name = Column.NAME) val name: String
 )

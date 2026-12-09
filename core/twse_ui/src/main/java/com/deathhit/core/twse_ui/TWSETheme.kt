@@ -102,6 +102,7 @@ private fun getMaterialColorScheme(colors: TWSEColors, isDarkMode: Boolean) =
 @ReadOnlyComposable
 private fun getMaterialTypography(typography: TWSETypography) = Typography(
     bodyMedium = typography.bodyMedium,
+    labelSmall = typography.labelSmall,
     titleMedium = typography.titleMedium
 )
 

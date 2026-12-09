@@ -2,22 +2,22 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "0fb8e902f5d4d4791493ed503ad8c559",
+    "identityHash": "4542b8f4e8cd9d1647ff3a0731fa46b1",
     "entities": [
       {
         "tableName": "BWIBBUEntity",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`code` TEXT NOT NULL, `dividend_yield` REAL NOT NULL, `name` TEXT NOT NULL, `pb_ratio` REAL NOT NULL, `pe_ratio` REAL NOT NULL, PRIMARY KEY(`code`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`code` INTEGER NOT NULL, `dividend_yield` TEXT NOT NULL, `name` TEXT NOT NULL, `pb_ratio` TEXT NOT NULL, `pe_ratio` TEXT NOT NULL, PRIMARY KEY(`code`))",
         "fields": [
           {
             "fieldPath": "code",
             "columnName": "code",
-            "affinity": "TEXT",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
             "fieldPath": "dividedYield",
             "columnName": "dividend_yield",
-            "affinity": "REAL",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
@@ -29,13 +29,13 @@
           {
             "fieldPath": "pbRatio",
             "columnName": "pb_ratio",
-            "affinity": "REAL",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
             "fieldPath": "peRatio",
             "columnName": "pe_ratio",
-            "affinity": "REAL",
+            "affinity": "TEXT",
             "notNull": true
           }
         ],
@@ -48,24 +48,24 @@
       },
       {
         "tableName": "StockDayAvgEntity",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`closing_price` REAL NOT NULL, `code` TEXT NOT NULL, `monthly_average_price` REAL NOT NULL, `name` TEXT NOT NULL, PRIMARY KEY(`code`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`closing_price` TEXT NOT NULL, `code` INTEGER NOT NULL, `monthly_average_price` TEXT NOT NULL, `name` TEXT NOT NULL, PRIMARY KEY(`code`))",
         "fields": [
           {
             "fieldPath": "closingPrice",
             "columnName": "closing_price",
-            "affinity": "REAL",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
             "fieldPath": "code",
             "columnName": "code",
-            "affinity": "TEXT",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
             "fieldPath": "monthlyAvgPrice",
             "columnName": "monthly_average_price",
-            "affinity": "REAL",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
@@ -84,36 +84,36 @@
       },
       {
         "tableName": "StockDayEntity",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`change` REAL NOT NULL, `closing_price` REAL NOT NULL, `code` TEXT NOT NULL, `highest_price` REAL NOT NULL, `lowest_price` REAL NOT NULL, `name` TEXT NOT NULL, `opening_price` REAL NOT NULL, `trade_value` INTEGER NOT NULL, `trade_volume` INTEGER NOT NULL, `transaction_count` INTEGER NOT NULL, PRIMARY KEY(`code`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`change` TEXT NOT NULL, `closing_price` TEXT NOT NULL, `code` INTEGER NOT NULL, `highest_price` TEXT NOT NULL, `lowest_price` TEXT NOT NULL, `name` TEXT NOT NULL, `opening_price` TEXT NOT NULL, `trade_value` TEXT NOT NULL, `trade_volume` TEXT NOT NULL, `transaction_count` TEXT NOT NULL, PRIMARY KEY(`code`))",
         "fields": [
           {
             "fieldPath": "change",
             "columnName": "change",
-            "affinity": "REAL",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
             "fieldPath": "closingPrice",
             "columnName": "closing_price",
-            "affinity": "REAL",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
             "fieldPath": "code",
             "columnName": "code",
-            "affinity": "TEXT",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
             "fieldPath": "highestPrice",
             "columnName": "highest_price",
-            "affinity": "REAL",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
             "fieldPath": "lowestPrice",
             "columnName": "lowest_price",
-            "affinity": "REAL",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
@@ -125,25 +125,25 @@
           {
             "fieldPath": "openingPrice",
             "columnName": "opening_price",
-            "affinity": "REAL",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
             "fieldPath": "tradeValue",
             "columnName": "trade_value",
-            "affinity": "INTEGER",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
             "fieldPath": "tradeVolume",
             "columnName": "trade_volume",
-            "affinity": "INTEGER",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
             "fieldPath": "transactionCount",
             "columnName": "transaction_count",
-            "affinity": "INTEGER",
+            "affinity": "TEXT",
             "notNull": true
           }
         ],
@@ -163,7 +163,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0fb8e902f5d4d4791493ed503ad8c559')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4542b8f4e8cd9d1647ff3a0731fa46b1')"
     ]
   }
 }

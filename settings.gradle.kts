@@ -23,10 +23,11 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "TWSE_Stock_List"
-include(":app")
+include(":app:twse_stock_list")
 include(":core:singleton")
 include(":core:twse_api")
 include(":core:twse_database")
 include(":core:twse_ui")
 include(":data:twse:stock")
 include(":domain:twse")
+include(":feature:twse:stock_list")

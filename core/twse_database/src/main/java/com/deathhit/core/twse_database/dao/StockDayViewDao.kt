@@ -14,6 +14,15 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface StockDayViewDao {
+    @Query("DELETE FROM BWIBBUEntity")
+    fun clearBWIBBUEntities()
+
+    @Query("DELETE FROM StockDayAvgEntity")
+    fun clearStockDayAvgEntities()
+
+    @Query("DELETE FROM StockDayEntity")
+    fun clearStockDayEntities()
+
     @Query(
         "SELECT * FROM StockDayView " +
                 "WHERE :code = ${Column.CODE}"
@@ -29,20 +38,24 @@ interface StockDayViewDao {
     fun getEntitiesFlow(stockOrder: StockOrder): Flow<List<StockDayView>>
 
     @Upsert
-    fun upsertBWIBBUEntities(entities: List<BWIBBUEntity>)
+    suspend fun upsertBWIBBUEntities(entities: List<BWIBBUEntity>)
 
     @Upsert
-    fun upsertStockDayAvgEntities(entities: List<StockDayAvgEntity>)
+    suspend fun upsertStockDayAvgEntities(entities: List<StockDayAvgEntity>)
 
     @Upsert
-    fun upsertStockDayEntities(entities: List<StockDayEntity>)
+    suspend fun upsertStockDayEntities(entities: List<StockDayEntity>)
 
     @Transaction
-    fun upsertStockDayViews(
+    suspend fun refreshStockDayViews(
         bwibbuEntities: List<BWIBBUEntity>,
         stockDayAvgEntities: List<StockDayAvgEntity>,
         stockDayEntities: List<StockDayEntity>
     ) {
+        clearBWIBBUEntities()
+        clearStockDayAvgEntities()
+        clearStockDayEntities()
+
         upsertBWIBBUEntities(entities = bwibbuEntities)
         upsertStockDayAvgEntities(entities = stockDayAvgEntities)
         upsertStockDayEntities(entities = stockDayEntities)

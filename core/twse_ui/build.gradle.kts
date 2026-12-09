@@ -9,7 +9,11 @@ val jvmTargetValue = libs.versions.gradle.jvmTarget.get()
 
 android {
     namespace = "com.deathhit.core.twse_ui"
-    compileSdk = libs.versions.gradle.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.gradle.android.compileSdk.get().toInt()) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         minSdk = libs.versions.gradle.android.minSdk.get().toInt()
@@ -41,7 +45,14 @@ dependencies {
     api(libs.androidx.compose.material3)
     api(libs.androidx.compose.ui)
     api(libs.androidx.compose.ui.graphics)
+    api(libs.androidx.compose.ui.tooling)
     api(libs.androidx.compose.ui.tooling.preview)
+
+    //Fragment
+    api(libs.androidx.fragment.ktx)
+
+    //SwipeRefreshLayout
+    api(libs.androidx.swiperefreshlayout)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)

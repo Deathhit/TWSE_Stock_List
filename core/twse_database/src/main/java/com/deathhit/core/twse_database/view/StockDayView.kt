@@ -27,18 +27,18 @@ import com.deathhit.core.twse_database.Column
             "ON StockDayAvgEntity.${Column.CODE} = StockDayEntity.${Column.CODE}"
 )
 data class StockDayView(
-    @ColumnInfo(name = Column.CHANGE) val change: Double,
-    @ColumnInfo(name = Column.CLOSING_PRICE) val closingPrice: Double,
-    @ColumnInfo(name = Column.CODE) val code: String,
-    @ColumnInfo(name = Column.DIVIDEND_YIELD) val dividedYield: Double?,
-    @ColumnInfo(name = Column.HIGHEST_PRICE) val highestPrice: Double,
-    @ColumnInfo(name = Column.LOWEST_PRICE) val lowestPrice: Double,
-    @ColumnInfo(name = Column.MONTHLY_AVERAGE_PRICE) val monthlyAvgPrice: Double?,
+    @ColumnInfo(name = Column.CHANGE) val change: String,
+    @ColumnInfo(name = Column.CLOSING_PRICE) val closingPrice: String,
+    @ColumnInfo(name = Column.CODE) val code: Int,
+    @ColumnInfo(name = Column.DIVIDEND_YIELD) val dividedYield: String?,
+    @ColumnInfo(name = Column.HIGHEST_PRICE) val highestPrice: String,
+    @ColumnInfo(name = Column.LOWEST_PRICE) val lowestPrice: String,
+    @ColumnInfo(name = Column.MONTHLY_AVERAGE_PRICE) val monthlyAvgPrice: String?,
     @ColumnInfo(name = Column.NAME) val name: String,
-    @ColumnInfo(name = Column.OPENING_PRICE) val openingPrice: Double,
-    @ColumnInfo(name = Column.PB_RATIO) val pbRatio: Double?,
-    @ColumnInfo(name = Column.PE_RATIO) val peRatio: Double?,
-    @ColumnInfo(name = Column.TRADE_VALUE) val tradeValue: Long,
-    @ColumnInfo(name = Column.TRADE_VOLUME) val tradeVolume: Long,
-    @ColumnInfo(name = Column.TRANSACTION_COUNT) val transactionCount: Int
+    @ColumnInfo(name = Column.OPENING_PRICE) val openingPrice: String,
+    @ColumnInfo(name = Column.PB_RATIO) val pbRatio: String?,
+    @ColumnInfo(name = Column.PE_RATIO) val peRatio: String?,
+    @ColumnInfo(name = Column.TRADE_VALUE) val tradeValue: String,
+    @ColumnInfo(name = Column.TRADE_VOLUME) val tradeVolume: String,
+    @ColumnInfo(name = Column.TRANSACTION_COUNT) val transactionCount: String
 )
