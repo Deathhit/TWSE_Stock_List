@@ -27,7 +27,7 @@ interface StockDayViewDao {
         "SELECT * FROM StockDayView " +
                 "WHERE :code = ${Column.CODE}"
     )
-    fun getEntityFlow(code: String): Flow<StockDayView?>
+    fun getEntityFlow(code: Int): Flow<StockDayView?>
 
     @Query(
         "SELECT * FROM StockDayView " +

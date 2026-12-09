@@ -15,6 +15,7 @@
             <option value="$PROJECT_DIR$/core/singleton" />
             <option value="$PROJECT_DIR$/core/twse_api" />
             <option value="$PROJECT_DIR$/core/twse_database" />
+            <option value="$PROJECT_DIR$/core/twse_datastore" />
             <option value="$PROJECT_DIR$/core/twse_ui" />
             <option value="$PROJECT_DIR$/data" />
             <option value="$PROJECT_DIR$/data/twse" />

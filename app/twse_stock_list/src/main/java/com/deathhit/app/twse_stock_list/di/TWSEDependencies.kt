@@ -6,6 +6,7 @@ object TWSEDependencies {
     fun install(context: Context) {
         TWSEApiModule.install()
         TWSEDatabaseModule.install(context = context)
+        TWSEDatastoreModule.install(context = context)
 
         DataModule.install()
     }

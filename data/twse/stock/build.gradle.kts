@@ -37,6 +37,7 @@ kotlin {
 dependencies {
     implementation(project(":core:twse_api"))
     implementation(project(":core:twse_database"))
+    implementation(project(":core:twse_datastore"))
     implementation(project(":domain:twse"))
 
     testImplementation(libs.junit)

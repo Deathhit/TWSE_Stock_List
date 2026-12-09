@@ -9,7 +9,6 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.deathhit.core.singleton.Singleton
 import com.deathhit.domain.twse.StockRepository
-import com.deathhit.domain.twse.type.StockOrder
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -31,7 +30,7 @@ class StockListViewModel(
     val stateFlow = _stateFlow.asStateFlow()
 
     val stockListFlow =
-        stateFlow.flatMapLatest { state -> stockRepository.getStockListFlow(stockOrder = state.stockOrder) }
+        stateFlow.flatMapLatest { state -> stockRepository.getStockListFlow() }
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.Eagerly,
@@ -80,12 +79,6 @@ class StockListViewModel(
         }
     }
 
-    fun setStockOrder(value: StockOrder) {
-        _stateFlow.update { state ->
-            state.copy(stockOrder = value)
-        }
-    }
-
     companion object {
         private const val TAG = "StockListViewModel"
         private const val KEY_STATE = "$TAG.KEY_STATE"
@@ -106,8 +99,7 @@ class StockListViewModel(
     data class State(
         val actions: List<Action> = emptyList(),
         val isDataFetched: Boolean = false,
-        val isFetchingData: Boolean = false,
-        val stockOrder: StockOrder = StockOrder.BY_CODE_ASC
+        val isFetchingData: Boolean = false
     ) : Parcelable {
         sealed interface Action : Parcelable {
             @Parcelize

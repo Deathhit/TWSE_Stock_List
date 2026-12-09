@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface StockRepository {
     suspend fun fetchStocks()
-    fun getStockFlow(code: String): Flow<StockDO?>
-    fun getStockListFlow(stockOrder: StockOrder): Flow<List<StockDO>>
+    fun getStockFlow(code: Int): Flow<StockDO?>
+    fun getStockListFlow(): Flow<List<StockDO>>
+    suspend fun setStockOrder(value: StockOrder?)
 }

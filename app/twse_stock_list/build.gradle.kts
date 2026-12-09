@@ -47,6 +47,7 @@ dependencies {
     implementation(project(":core:singleton"))
     implementation(project(":core:twse_api"))
     implementation(project(":core:twse_database"))
+    implementation(project(":core:twse_datastore"))
     implementation(project(":core:twse_ui"))
     implementation(project(":data:twse:stock"))
     implementation(project(":domain:twse"))
