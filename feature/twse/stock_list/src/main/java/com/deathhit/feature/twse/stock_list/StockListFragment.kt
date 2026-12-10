@@ -34,10 +34,19 @@ class StockListFragment : Fragment() {
     private val stockListAdapter get() = _stockListAdapter!!
     private var _stockListAdapter: StockListAdapter? = null
 
+    private val stockOrderSettingFragment
+        get() = childFragmentManager.findFragmentByTag(
+            TAG_STOCK_ORDER_SETTING
+        ) as StockOrderSettingFragment?
+
     private val onClickMenuItemListener = Toolbar.OnMenuItemClickListener { item ->
         when (item.itemId) {
             R.id.action_sort -> {
-                //todo show bottomsheet
+                stockOrderSettingFragment
+                    ?: run {
+                        StockOrderSettingFragment()
+                            .show(childFragmentManager, TAG_STOCK_ORDER_SETTING)
+                    }
 
                 true
             }
@@ -126,7 +135,9 @@ class StockListFragment : Fragment() {
 
                 launch {
                     viewModel.stockListFlow.collectLatest {
-                        stockListAdapter.submitList(it)
+                        stockListAdapter.submitList(it) {
+                            binding.recyclerView.scrollToPosition(0)
+                        }
                     }
                 }
             }
@@ -160,5 +171,10 @@ class StockListFragment : Fragment() {
 
     interface Callback {
         fun onGoToDetail(code: Int)
+    }
+
+    companion object {
+        private const val TAG = "StockListFragment"
+        private const val TAG_STOCK_ORDER_SETTING = "$TAG.STOCK_ORDER_SETTING"
     }
 }

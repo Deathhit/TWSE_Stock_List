@@ -8,5 +8,6 @@ interface StockRepository {
     suspend fun fetchStocks()
     fun getStockFlow(code: Int): Flow<StockDO?>
     fun getStockListFlow(): Flow<List<StockDO>>
+    fun getStockOrderFlow(): Flow<StockOrder>
     suspend fun setStockOrder(value: StockOrder?)
 }

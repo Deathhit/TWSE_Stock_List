@@ -41,6 +41,8 @@ class StockRepositoryImpl(
                 .map { list -> list.map { it.toDO() } }
         }
 
+    override fun getStockOrderFlow(): Flow<StockOrder> = twseDatastore.stockOrder.map { it.toDO() }
+
     override suspend fun setStockOrder(value: StockOrder?) {
         twseDatastore.setStockOrder(value?.toDatastoreType())
     }
