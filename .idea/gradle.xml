@@ -24,6 +24,7 @@
             <option value="$PROJECT_DIR$/domain/twse" />
             <option value="$PROJECT_DIR$/feature" />
             <option value="$PROJECT_DIR$/feature/twse" />
+            <option value="$PROJECT_DIR$/feature/twse/stock_detail" />
             <option value="$PROJECT_DIR$/feature/twse/stock_list" />
           </set>
         </option>

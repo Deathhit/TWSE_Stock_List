@@ -51,6 +51,7 @@ dependencies {
     implementation(project(":core:twse_ui"))
     implementation(project(":data:twse:stock"))
     implementation(project(":domain:twse"))
+    implementation(project(":feature:twse:stock_detail"))
     implementation(project(":feature:twse:stock_list"))
 
     //Navigation

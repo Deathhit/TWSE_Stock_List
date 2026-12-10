@@ -4,9 +4,10 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/fragment_stockList">
 
-    <!--Fragment todo fragment class names-->
-    <fragment
+    <!--Fragment-->
+    <dialog
         android:id="@+id/fragment_stockDetail"
+        android:name="com.deathhit.feature.stock_detail.StockDetailFragment"
         android:label="Stock Detail" />
 
     <fragment
@@ -15,12 +16,6 @@
         android:label="Stock List" />
 
     <!--Action-->
-    <action
-        android:id="@+id/action_stockDetail"
-        app:destination="@id/fragment_stockDetail"
-        app:enterAnim="@anim/slide_in_left"
-        app:exitAnim="@anim/slide_out_right" />
-
     <action
         android:id="@+id/action_stockList"
         app:destination="@id/fragment_stockList"

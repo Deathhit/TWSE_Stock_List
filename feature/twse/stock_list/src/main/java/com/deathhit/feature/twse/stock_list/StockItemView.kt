@@ -216,7 +216,8 @@ private fun getTrendingColor(priceStatus: PriceStatus, twseColors: TWSEColors) =
     }
 
 private fun formatLongNumber(value: String) = value.toLongOrNull()?.let { value ->
-    CompactDecimalFormat.getInstance(Locale.getDefault(), CompactDecimalFormat.CompactStyle.SHORT).format(value)
+    CompactDecimalFormat.getInstance(Locale.getDefault(), CompactDecimalFormat.CompactStyle.SHORT)
+        .format(value)
 } ?: value
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")

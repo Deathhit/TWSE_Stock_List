@@ -2,10 +2,13 @@
 <resources>
     <string name="change">漲跌價差</string>
     <string name="closing_price">收盤價</string>
+    <string name="dividend_yield">殖利率(%)</string>
     <string name="highest_price">最高價</string>
     <string name="lowest_price">最低價</string>
     <string name="monthly_average_price">月平均價</string>
     <string name="opening_price">開盤價</string>
+    <string name="pb_ratio">股價淨值比</string>
+    <string name="pe_ratio">本益比</string>
     <string name="sort">排序</string>
     <string name="sort_by_code_asc">依股票代號升序</string>
     <string name="sort_by_code_desc">依股票代號降序</string>

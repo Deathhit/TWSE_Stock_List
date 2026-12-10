@@ -5,8 +5,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import com.deathhit.app.twse_stock_list.databinding.ActivityMainBinding
+import com.deathhit.feature.stock_detail.StockDetailFragment
+import com.deathhit.feature.twse.stock_list.StockListFragment
 
-class MainActivity: AppCompatActivity() {
+class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     private val navController by lazy {
@@ -27,7 +29,15 @@ class MainActivity: AppCompatActivity() {
             when (hostFragment) {
                 is NavHostFragment -> hostFragment.childFragmentManager.addFragmentOnAttachListener { _, fragment ->
                     when (fragment) {
-                        //todo
+                        is StockListFragment -> fragment.callback =
+                            object : StockListFragment.Callback {
+                                override fun onGoToDetail(code: Int) {
+                                    navController.navigate(
+                                        R.id.fragment_stockDetail,
+                                        StockDetailFragment.createArgs(code)
+                                    )
+                                }
+                            }
                     }
                 }
             }
